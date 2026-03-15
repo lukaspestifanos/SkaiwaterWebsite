@@ -1,3 +1,238 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* ============================================
+   SKAIWATER — WONDERFUL SITE STYLES
+   ============================================ */
+
+/* --- Glitch Effect --- */
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-2px, 0); }
+  10% { clip-path: inset(30% 0 40% 0); transform: translate(2px, 0); }
+  20% { clip-path: inset(70% 0 10% 0); transform: translate(-1px, 0); }
+  30% { clip-path: inset(10% 0 80% 0); transform: translate(1px, 0); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 0); }
+  50% { clip-path: inset(20% 0 60% 0); transform: translate(2px, 0); }
+  60% { clip-path: inset(80% 0 5% 0); transform: translate(-1px, 0); }
+  70% { clip-path: inset(5% 0 85% 0); transform: translate(1px, 0); }
+  80% { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 0); }
+  90% { clip-path: inset(40% 0 40% 0); transform: translate(2px, 0); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(95% 0 0 0); transform: translate(2px, 0); }
+  10% { clip-path: inset(40% 0 30% 0); transform: translate(-2px, 0); }
+  20% { clip-path: inset(10% 0 70% 0); transform: translate(1px, 0); }
+  30% { clip-path: inset(80% 0 10% 0); transform: translate(-1px, 0); }
+  40% { clip-path: inset(30% 0 50% 0); transform: translate(2px, 0); }
+  50% { clip-path: inset(60% 0 20% 0); transform: translate(-2px, 0); }
+  60% { clip-path: inset(5% 0 80% 0); transform: translate(1px, 0); }
+  70% { clip-path: inset(85% 0 5% 0); transform: translate(-1px, 0); }
+  80% { clip-path: inset(20% 0 60% 0); transform: translate(2px, 0); }
+  90% { clip-path: inset(40% 0 40% 0); transform: translate(-2px, 0); }
+}
+
+.glitch-hover {
+  position: relative;
+}
+
+.glitch-hover::before,
+.glitch-hover::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glitch-hover::before {
+  color: var(--red);
+  z-index: -1;
+}
+
+.glitch-hover::after {
+  color: var(--purple);
+  z-index: -1;
+}
+
+.glitch-hover:hover::before {
+  opacity: 0.8;
+  animation: glitch-1 0.3s linear infinite;
+}
+
+.glitch-hover:hover::after {
+  opacity: 0.8;
+  animation: glitch-2 0.3s linear infinite;
+}
+
+/* --- Continuous Glitch (for hero title) --- */
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  2% { transform: skew(2deg); }
+  4% { transform: skew(0deg); }
+  48% { transform: skew(0deg); }
+  50% { transform: skew(-1deg); }
+  52% { transform: skew(0deg); }
+  100% { transform: skew(0deg); }
+}
+
+.glitch-text {
+  position: relative;
+  animation: glitch-skew 8s infinite;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-text::before {
+  color: var(--red);
+  z-index: -1;
+  animation: glitch-1 3s infinite linear alternate-reverse;
+  opacity: 0.5;
+}
+
+.glitch-text::after {
+  color: var(--purple);
+  z-index: -1;
+  animation: glitch-2 2s infinite linear alternate-reverse;
+  opacity: 0.5;
+}
+
+/* --- Noise Overlay --- */
+.noise-overlay {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* --- Scan Lines --- */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.05) 0px,
+    rgba(0, 0, 0, 0.05) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* --- Track Hover Distortion --- */
+@keyframes distort {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+.track-row:hover {
+  animation: distort 0.15s ease-in-out;
+}
+
+/* --- Pulse Glow for CTA --- */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(57, 255, 20, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(57, 255, 20, 0.6), 0 0 40px rgba(57, 255, 20, 0.2); }
+}
+
+.cta-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* --- Horizontal Scroll Bar for Tour --- */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-scroll {
+  animation: marquee 20s linear infinite;
+}
+
+/* --- Album Cover Flicker --- */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.8; }
+  94% { opacity: 1; }
+  96% { opacity: 0.9; }
+  97% { opacity: 1; }
+}
+
+.album-flicker {
+  animation: flicker 5s infinite;
+}
+
+/* --- Red Line Accent --- */
+.red-line {
+  position: relative;
+}
+
+.red-line::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+
+.red-line:hover::after {
+  width: 100%;
+}
+
+/* --- Cancelled Tour Date --- */
+.cancelled {
+  text-decoration: line-through;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.cancelled * {
+  text-decoration: line-through;
+}
+
+/* --- Font Classes --- */
+.font-display {
+  font-family: 'Dela Gothic One', sans-serif;
+}
+
+.font-serif-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* --- Spotify Embed Responsive --- */
+.spotify-embed iframe {
+  border-radius: 0 !important;
+}

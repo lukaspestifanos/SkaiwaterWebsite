@@ -1,112 +1,56 @@
 import { motion } from "motion/react";
-import { Instagram, Twitter, Youtube } from "lucide-react";
+
+const SOCIALS = [
+  { name: "Twitter", url: "https://x.com/skaiwater" },
+  { name: "Instagram", url: "https://www.instagram.com/skaiwater/" },
+  { name: "YouTube", url: "https://www.youtube.com/channel/UCZxgPjumh54720DVBt06IWQ" },
+  { name: "Spotify", url: "https://open.spotify.com/artist/4wDaLhTMxmRDOp9W3rMzz5" },
+  { name: "Apple Music", url: "https://music.apple.com/us/artist/skaiwater/1434993301" },
+  { name: "Store", url: "https://skaiwater.com" },
+];
 
 export function FooterSection() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="relative w-full bg-[#0a0a0a] border-t border-white/10 py-20">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-3 gap-12 mb-16">
-          {/* Logo */}
-          <div>
-            <h3
-              className="text-6xl leading-none tracking-tighter font-black uppercase mb-6"
-              style={{ 
-                fontFamily: "'Playfair Display', serif",
-                letterSpacing: '-0.05em'
-              }}
+    <footer className="relative w-full bg-[#0a0a0a] border-t border-white/[0.06] py-16 md:py-20">
+      <div className="max-w-5xl mx-auto px-6">
+        {/* Big text */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-12 md:mb-16"
+        >
+          <h2
+            className="font-serif-italic text-5xl md:text-7xl lg:text-8xl text-white/[0.06] leading-none select-none"
+          >
+            wonderful
+          </h2>
+        </motion.div>
+
+        {/* Social Links */}
+        <div className="flex flex-wrap gap-x-6 gap-y-3 mb-12">
+          {SOCIALS.map((social) => (
+            <a
+              key={social.name}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs uppercase tracking-[0.15em] text-white/30 hover:text-[var(--foreground)] transition-colors red-line pb-1"
             >
-              SKAI
-              <span className="block">WATER</span>
-            </h3>
-          </div>
-
-          {/* Links */}
-          <div className="space-y-4">
-            <h4 className="text-white/40 uppercase tracking-[0.3em] text-xs font-bold mb-4"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              Navigate
-            </h4>
-            <nav className="flex flex-col gap-3">
-              {['Music', 'Tour', 'Merch', 'Contact'].map((link) => (
-                <a
-                  key={link}
-                  href={`#${link.toLowerCase()}`}
-                  className="text-white text-lg uppercase tracking-wide hover:text-[#8B0000] transition-colors w-fit"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                >
-                  {link}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          {/* Social */}
-          <div className="space-y-4">
-            <h4 className="text-white/40 uppercase tracking-[0.3em] text-xs font-bold mb-4"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              Connect
-            </h4>
-            <div className="flex gap-4">
-              {[
-                { Icon: Instagram, label: 'Instagram' },
-                { Icon: Twitter, label: 'Twitter' },
-                { Icon: Youtube, label: 'YouTube' },
-              ].map(({ Icon, label }) => (
-                <motion.a
-                  key={label}
-                  href="#"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="w-12 h-12 border border-white/20 flex items-center justify-center hover:border-[#8B0000] hover:bg-[#8B0000] transition-colors group"
-                  aria-label={label}
-                >
-                  <Icon className="w-5 h-5 text-white" />
-                </motion.a>
-              ))}
-            </div>
-
-            {/* Newsletter */}
-            <div className="pt-8">
-              <p className="text-white/60 text-sm mb-4"
-                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                STAY UPDATED
-              </p>
-              <div className="flex gap-2">
-                <input
-                  type="email"
-                  placeholder="EMAIL"
-                  className="flex-1 bg-transparent border border-white/20 px-4 py-3 text-white placeholder:text-white/30 text-xs uppercase tracking-wider focus:outline-none focus:border-[#8B0000] transition-colors"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-                />
-                <button className="px-6 py-3 bg-[#8B0000] text-white uppercase tracking-wider text-xs font-bold hover:bg-[#6B0000] transition-colors"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
+              {social.name}
+            </a>
+          ))}
         </div>
 
         {/* Bottom */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-white/40 text-xs uppercase tracking-widest"
-               style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            © {currentYear} SKAIWATER. ALL RIGHTS RESERVED.
-          </div>
-          <div className="flex gap-6">
-            {['Privacy', 'Terms', 'Contact'].map((link) => (
-              <a
-                key={link}
-                href="#"
-                className="text-white/40 text-xs uppercase tracking-widest hover:text-white transition-colors"
-                style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-              >
-                {link}
-              </a>
-            ))}
-          </div>
+        <div className="pt-8 border-t border-white/[0.04] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <span className="font-mono text-[10px] text-white/15 uppercase tracking-wider">
+            &copy; 2026 GoodTalk
+          </span>
+          <span className="font-mono text-[10px] text-white/15 uppercase tracking-wider">
+            skaiwater.com
+          </span>
         </div>
       </div>
     </footer>

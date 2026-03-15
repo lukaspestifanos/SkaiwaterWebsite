@@ -1,6 +1,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
+const ALBUM_COVER = "https://i.scdn.co/image/ab67616d0000b273fbb8593b09f728f33827ed47";
+const ALBUM_COVER_FALLBACK = "https://skaiwater.com/cdn/shop/files/1_3de57f34-5843-48c4-a14e-904319480a9f.jpg?v=1771465916&width=2000";
+
 export function HeroSection() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -8,75 +11,110 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 1.1]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "-20%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -100]);
 
   return (
-    <motion.section
+    <section
       ref={ref}
-      style={{ opacity }}
-      className="relative h-screen w-full overflow-hidden bg-[#0a0a0a]"
+      id="hero"
+      className="relative w-full overflow-hidden bg-[#0a0a0a]"
     >
-      {/* Background Image */}
-      <motion.div
-        style={{ scale }}
-        className="absolute inset-0 z-0"
-      >
+      {/* Album cover — full width, natural aspect ratio, end to end */}
+      <motion.div style={{ y: bgY }} className="relative w-full">
         <img
-          src="https://images.unsplash.com/photo-1633892510872-cc887db2b63d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyYXBwZXIlMjBwb3J0cmFpdCUyMGJsYWNrJTIwd2hpdGUlMjBkcmFtYXRpY3xlbnwxfHx8fDE3NzM1Mjg5NDN8MA&ixlib=rb-4.1.0&q=80&w=1080"
-          alt="skaiwater"
-          className="h-full w-full object-cover grayscale contrast-125 brightness-75"
+          src={ALBUM_COVER}
+          alt="wonderful album cover"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = ALBUM_COVER_FALLBACK;
+          }}
+          className="w-full h-auto block"
         />
-        {/* Overlay gradient for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0a0a]/40 to-[#0a0a0a]" />
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-black/40" />
       </motion.div>
 
-      {/* Content */}
-      <div className="relative z-10 flex h-full items-center justify-center px-6">
-        <div className="text-center">
+      {/* Bottom gradient fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 z-[3] bg-gradient-to-t from-[#0a0a0a] to-transparent" />
+
+      {/* Content overlaid on the cover */}
+      <motion.div
+        style={{ opacity, y: titleY }}
+        className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6"
+      >
+        <div className="space-y-4">
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.3 }}
-            className="text-[20vw] leading-[0.85] tracking-tighter font-black uppercase"
-            style={{ 
-              fontFamily: "'Playfair Display', serif",
-              textShadow: '4px 4px 0px rgba(0,0,0,0.5)',
-              letterSpacing: '-0.05em'
-            }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="glitch-text font-serif-italic text-7xl md:text-9xl lg:text-[10rem] tracking-tight leading-[0.9]"
+            data-text="wonderful"
           >
-            SKAI
-            <span className="block">WATER</span>
+            wonderful
           </motion.h1>
-          
-          <motion.div
+
+          <motion.p
+            initial={{ opacity: 0, letterSpacing: "0.5em" }}
+            animate={{ opacity: 1, letterSpacing: "0.3em" }}
+            transition={{ duration: 1, delay: 1 }}
+            className="font-mono text-xs md:text-sm uppercase text-white/50"
+          >
+            skaiwater
+          </motion.p>
+
+          <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1 }}
-            className="mt-8 text-white/60 uppercase tracking-[0.3em] text-sm"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+            transition={{ duration: 0.6, delay: 1.4 }}
+            className="font-mono text-[10px] uppercase text-white/30 tracking-[0.2em]"
           >
-            UK Rapper
+            18 tracks &middot; out now
+          </motion.p>
+
+          {/* Stream CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.8 }}
+            className="flex items-center justify-center gap-4 pt-6"
+          >
+            <a
+              href="https://open.spotify.com/album/7yhdlOFnwXi1RxKAZOeL8q"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs uppercase tracking-wider px-6 py-3 bg-[var(--red)] text-black hover:bg-[var(--red-dark)] transition-colors"
+            >
+              Stream Now
+            </a>
+            <a
+              href="https://skaiwater.ffm.to/wonderful"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs uppercase tracking-wider px-6 py-3 border border-white/30 text-white/70 hover:border-white/60 hover:text-white transition-colors"
+            >
+              All Platforms
+            </a>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.5 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2 z-10"
+        transition={{ delay: 2.5, duration: 1 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3"
       >
-        <div className="flex flex-col items-center gap-2 text-white/40 uppercase text-xs tracking-widest">
-          <span>Scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-[1px] h-12 bg-white/40"
-          />
-        </div>
+        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/25">
+          Scroll
+        </span>
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="w-[1px] h-8 bg-gradient-to-b from-white/30 to-transparent"
+        />
       </motion.div>
-    </motion.section>
+    </section>
   );
 }

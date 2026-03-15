@@ -1,153 +1,136 @@
-import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { ShoppingBag } from "lucide-react";
+import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+
+interface MerchItem {
+  name: string;
+  price: string;
+  url: string;
+  image: string;
+}
+
+const MERCH_ITEMS: MerchItem[] = [
+  {
+    name: "wonderful bundle",
+    price: "$111.00",
+    url: "https://skaiwater.com/products/wonderful-bundle",
+    image: "https://skaiwater.com/cdn/shop/files/bundle.jpg?v=1771543997&width=600",
+  },
+  {
+    name: "wonderful vinyl",
+    price: "$55.00",
+    url: "https://skaiwater.com/products/wonderful-vinyl",
+    image: "https://skaiwater.com/cdn/shop/files/1_3de57f34-5843-48c4-a14e-904319480a9f.jpg?v=1771465916&width=600",
+  },
+  {
+    name: "signed wonderful poster",
+    price: "$33.00",
+    url: "https://skaiwater.com/products/signed-poster",
+    image: "https://skaiwater.com/cdn/shop/files/1_9d9487a1-a093-447c-8e75-8696fe21ba0d.jpg?v=1771349774&width=600",
+  },
+  {
+    name: "prayer t shirt",
+    price: "$44.00",
+    url: "https://skaiwater.com/products/prayer-t-shirt",
+    image: "https://skaiwater.com/cdn/shop/files/black-tee-front.jpg?v=1771354655&width=600",
+  },
+];
 
 export function MerchSection() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+  const [isVisible, setIsVisible] = useState(false);
 
-  const titleY = useTransform(scrollYProgress, [0, 0.5, 1], [100, 0, -100]);
-  const titleOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
-
-  const merchItems = [
-    {
-      name: "MILES AWAY TEE",
-      price: "£35",
-      image: "https://images.unsplash.com/photo-1628302321078-b08b62f61c92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHJlZXR3ZWFyJTIwY2xvdGhpbmclMjB1cmJhbnxlbnwxfHx8fDE3NzM1Mjg5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tag: "NEW"
-    },
-    {
-      name: "LOGO HOODIE",
-      price: "£65",
-      image: "https://images.unsplash.com/photo-1628302321078-b08b62f61c92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHJlZXR3ZWFyJTIwY2xvdGhpbmclMjB1cmJhbnxlbnwxfHx8fDE3NzM1Mjg5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tag: "BESTSELLER"
-    },
-    {
-      name: "TOUR 2024 LS",
-      price: "£45",
-      image: "https://images.unsplash.com/photo-1628302321078-b08b62f61c92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzdHJlZXR3ZWFyJTIwY2xvdGhpbmclMjB1cmJhbnxlbnwxfHx8fDE3NzM1Mjg5NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      tag: "LIMITED"
-    },
-  ];
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section ref={ref} className="relative min-h-screen w-full bg-[#0a0a0a] py-32">
-      <div className="container mx-auto px-6">
+    <section ref={ref} id="merch" className="relative w-full bg-[#0a0a0a] py-24 md:py-32">
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--purple)]/20 to-transparent" />
+
+      <div className="max-w-5xl mx-auto px-6">
         {/* Section Header */}
         <motion.div
-          style={{ y: titleY, opacity: titleOpacity }}
-          className="mb-20"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="mb-12 md:mb-16"
         >
-          <div className="text-[#8B0000] uppercase tracking-[0.3em] text-xs font-bold mb-6"
-               style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            Official Merchandise
-          </div>
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--purple)]">
+            Official Store
+          </span>
           <h2
-            className="text-8xl lg:text-[12rem] leading-none tracking-tighter font-black uppercase"
-            style={{ 
-              fontFamily: "'Playfair Display', serif",
-              letterSpacing: '-0.05em'
-            }}
+            className="font-display text-5xl md:text-7xl lg:text-8xl uppercase mt-2 tracking-wider glitch-hover"
+            data-text="Merch"
           >
-            MERCH
+            Merch
           </h2>
         </motion.div>
 
         {/* Merch Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl">
-          {merchItems.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: idx * 0.15 }}
-              viewport={{ once: true, margin: "-100px" }}
-              className="group cursor-pointer"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {MERCH_ITEMS.map((item, i) => (
+            <motion.a
+              key={item.url}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 40 }}
+              animate={isVisible ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.1 }}
+              className="group block"
             >
-              {/* Image Container */}
-              <div className="relative aspect-square mb-6 overflow-hidden bg-white/5">
+              {/* Product Image */}
+              <div className="aspect-square bg-white/[0.04] border border-white/[0.06] group-hover:border-[var(--red)]/40 transition-all duration-500 relative overflow-hidden mb-4">
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-full h-full object-cover grayscale group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                
-                {/* Hover Overlay */}
-                <div className="absolute inset-0 bg-[#8B0000]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="flex items-center gap-3 text-white">
-                    <ShoppingBag className="w-6 h-6" />
-                    <span className="uppercase tracking-wider text-sm font-bold"
-                          style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                      Add to Cart
-                    </span>
-                  </div>
-                </div>
-
-                {/* Tag */}
-                {item.tag && (
-                  <div className="absolute top-4 right-4 px-4 py-2 bg-[#8B0000] text-white text-xs font-bold uppercase tracking-widest"
-                       style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                    {item.tag}
-                  </div>
-                )}
-
-                {/* Border accent */}
-                <div className="absolute -inset-2 border border-white/10 group-hover:border-[#8B0000] transition-colors pointer-events-none" />
-              </div>
-
-              {/* Info */}
-              <div className="space-y-2">
-                <h3 className="text-white text-xl font-bold uppercase tracking-wide group-hover:text-[#8B0000] transition-colors"
-                    style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                  {item.name}
-                </h3>
-                <div className="flex items-center justify-between">
-                  <span className="text-white/60 text-sm font-mono">{item.price}</span>
-                  <span className="text-white/40 text-xs uppercase tracking-wider"
-                        style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-                    S / M / L / XL
+                {/* Hover overlay */}
+                <div className="absolute inset-0 bg-[var(--red)]/0 group-hover:bg-[var(--red)]/10 transition-all duration-500 flex items-center justify-center">
+                  <span className="font-mono text-xs uppercase tracking-wider text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    View Item &rarr;
                   </span>
                 </div>
               </div>
-            </motion.div>
+
+              {/* Info */}
+              <h3 className="font-mono text-xs uppercase tracking-wider text-white/60 group-hover:text-[var(--foreground)] transition-colors">
+                {item.name}
+              </h3>
+              <span className="font-mono text-xs text-white/30 mt-1 block">
+                {item.price}
+              </span>
+            </motion.a>
           ))}
         </div>
 
-        {/* Shop All CTA */}
+        {/* Shop All */}
         <motion.div
           initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="mt-20 text-center"
+          animate={isVisible ? { opacity: 1 } : {}}
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="mt-12 md:mt-16 text-center"
         >
-          <button className="px-12 py-5 bg-white text-[#0a0a0a] uppercase tracking-wider text-sm font-bold hover:bg-[#8B0000] hover:text-white transition-colors"
-                  style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-            Shop All Merch
-          </button>
-        </motion.div>
-
-        {/* Featured Quote */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mt-32 max-w-4xl mx-auto"
-        >
-          <div className="border-l-4 border-[#8B0000] pl-8 py-8">
-            <blockquote className="text-4xl lg:text-5xl leading-tight font-bold text-white/90 italic mb-6"
-                        style={{ fontFamily: "'Playfair Display', serif" }}>
-              "Music is the weapon. Style is the statement."
-            </blockquote>
-            <div className="text-white/60 uppercase tracking-[0.3em] text-xs"
-                 style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
-              — SKAIWATER
-            </div>
-          </div>
+          <a
+            href="https://skaiwater.com/collections/shop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block font-mono text-xs uppercase tracking-wider px-8 py-3 border border-white/20 text-white/60 hover:border-[var(--red)] hover:text-[var(--red)] transition-colors"
+          >
+            Shop All &rarr;
+          </a>
         </motion.div>
       </div>
     </section>
